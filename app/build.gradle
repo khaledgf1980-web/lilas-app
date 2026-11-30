@@ -1,0 +1,81 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// رقم الإصدار يزيد تلقائياً مع كل بناء على GitHub
+def buildNo = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
+android {
+    namespace 'ly.rawabi.app'
+    compileSdk 34
+
+    defaultConfig {
+        minSdk 23
+        targetSdk 34
+        versionCode buildNo
+        versionName "1.0." + buildNo
+        buildConfigField "String", "BASE_URL", '"https://rawabialjabal.com.ly/lilas/"'
+        buildConfigField "String", "BRAND", '"Lilas"'
+        buildConfigField "String", "DIST_PHONE", '"0942378366"'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("../keystore/release.jks")
+            storePassword "77222bf09048eb133e9de871"
+            keyAlias "rawabi"
+            keyPassword "77222bf09048eb133e9de871"
+        }
+    }
+
+    flavorDimensions = ["kind"]
+    productFlavors {
+        staff {
+            dimension "kind"
+            applicationId "ly.rawabi.lilas"
+            buildConfigField "boolean", "IS_STAFF", "true"
+            buildConfigField "String", "START_PATH", '""'
+        }
+        customer {
+            dimension "kind"
+            applicationId "ly.rawabi.lilas.portal"
+            buildConfigField "boolean", "IS_STAFF", "false"
+            buildConfigField "String", "START_PATH", '"#portal"'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+}

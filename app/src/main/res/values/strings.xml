@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="welcome">مرحباً بكم — يقدّمه لكم</string>
+    <string name="dist_name">مركز توزيع الجبل الأخضر</string>
+    <string name="dist_phone_label">هاتف: 0942378366</string>
+    <string name="xeon_line">تصميم وتطوير زيون للاتصالات وتقنية المعلومات</string>
+    <string name="system_desc">نظام المبيعات وإدارة المخازن</string>
+    <string name="login_title">تسجيل الدخول</string>
+    <string name="login_hint">أدخل بياناتك مرة واحدة، ويحفظها التطبيق</string>
+    <string name="username">اسم المستخدم</string>
+    <string name="password">كلمة المرور</string>
+    <string name="login_btn">دخول</string>
+    <string name="remember_note">لن يُطلب منك الدخول مرة أخرى إلا بعد تسجيل الخروج</string>
+    <string name="m_home">الرئيسية</string>
+    <string name="m_refresh">تحديث</string>
+    <string name="m_logout">تسجيل الخروج</string>
+    <string name="m_call">اتصل بالموزع</string>
+    <string name="offline_title">تعذر الاتصال</string>
+    <string name="offline_msg">تحقق من اتصال الإنترنت ثم أعد المحاولة</string>
+    <string name="retry">إعادة المحاولة</string>
+</resources>
